@@ -1,0 +1,72 @@
+# B1-Guard Configuration
+# Р С’Р Р…РЎвЂљР С‘РЎвЂЎР С‘РЎвЂљ-Р С—Р В»Р В°Р С–Р С‘Р Р… Р Т‘Р В»РЎРЏ Minecraft 1.20.4
+
+# Р С›Р В±РЎвЂ°Р С‘Р Вµ Р Р…Р В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘
+general:
+  # Р В§Р ВµРЎР‚Р ВµР В· РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• VL Р С”Р С‘Р С”Р В°РЎвЂљРЎРЉ Р С‘Р С–РЎР‚Р С•Р С”Р В°
+  kick-threshold: 20
+  # Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р В° Р В±Р В°Р Р…Р С•Р Р†
+  ban:
+    threshold: 40
+    duration_minutes: 60
+  
+  # Р Р€Р Р†Р ВµР Т‘Р С•Р СР В»Р ВµР Р…Р С‘РЎРЏ Р Р† Discord (Р вЂ™РЎРѓРЎвЂљР В°Р Р†РЎРЉРЎвЂљР Вµ URL Р Р†Р ВµР В±РЎвЂ¦РЎС“Р С”Р В°, РЎвЂЎРЎвЂљР С•Р В±РЎвЂ№ Р С—Р С•Р В»РЎС“РЎвЂЎР В°РЎвЂљРЎРЉ Р В»Р С•Р С–Р С‘ Р Р† Р Т‘Р С‘РЎРѓР С”Р С•РЎР‚Р Т‘!)
+  discord:
+    enabled: true
+    webhook_url: "https://discord.com/api/webhooks/your_webhook_here"
+  # VL Decay: РЎвЂЎР ВµРЎР‚Р ВµР В· РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• РЎРѓР ВµР С”РЎС“Р Р…Р Т‘ Р В±Р ВµР В· РЎвЂЎР С‘РЎвЂљР С•Р Р† РЎРѓР С—Р С‘РЎРѓРЎвЂ№Р Р†Р В°Р ВµРЎвЂљРЎРѓРЎРЏ 1 VL
+  vl-decay-seconds: 30
+  # Grace period: РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• РЎвЂљР С‘Р С”Р С•Р Р† Р С—Р С•РЎРѓР В»Р Вµ Р Р†РЎвЂ¦Р С•Р Т‘Р В° Р Р…Р Вµ Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚РЎРЏРЎвЂљРЎРЉ (20 РЎвЂљР С‘Р С”Р С•Р Р† = 1 РЎРѓР ВµР С”)
+  join-grace-ticks: 40
+
+# Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘ Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚Р С•Р С”
+checks:
+  fly:
+    enabled: true
+    max-ticks-hover: 6
+    max-ticks-ascend: 10
+  speed:
+    enabled: true
+    max-speed-ground: 0.35
+    max-speed-air: 0.65
+  timer:
+    enabled: true
+  nofall:
+    enabled: true
+  jesus:
+    enabled: true
+  noslow:
+    enabled: true
+    max-speed-using-item: 0.16
+  killaura:
+    enabled: true
+    max-reach: 4.5
+  autoclicker:
+    enabled: true
+    max-cps: 18
+  aimbot:
+    enabled: true
+  scaffold:
+    enabled: true
+  nuker:
+    enabled: true
+  inventory:
+    enabled: true
+  velocity:
+    enabled: true
+
+# Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘ РЎРѓР С•Р С•Р В±РЎвЂ°Р ВµР Р…Р С‘Р в„–
+messages:
+  kick-message: "&cB1-Guard Р’В» Р вЂ™РЎвЂ№ Р В±РЎвЂ№Р В»Р С‘ Р С•РЎвЂљР С”Р В»РЎР‹РЎвЂЎР ВµР Р…РЎвЂ№.\n\n&fР СџРЎР‚Р С‘РЎвЂЎР С‘Р Р…Р В°: &7%check%"
+  ban-message: "&cB1-Guard Р’В» Р вЂ™РЎвЂ№ Р В·Р В°Р В±Р В»Р С•Р С”Р С‘РЎР‚Р С•Р Р†Р В°Р Р…РЎвЂ№.\n\n&fР СџРЎР‚Р С‘РЎвЂЎР С‘Р Р…Р В°: &7%check%\n&fР вЂ™РЎР‚Р ВµР СРЎРЏ: &7%duration%"
+  alert-format: "&8[&cB1Guard&8] &f%player% &7Р С—РЎР‚Р С•Р Р†Р В°Р В»Р С‘Р В» &c%check% &8[vl:%vl%] &7(%info%)"
+
+# Р вЂєР С•Р С–Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ
+logging:
+  # Р вЂ”Р В°Р С—Р С‘РЎРѓРЎвЂ№Р Р†Р В°РЎвЂљРЎРЉ Р Т‘Р ВµРЎвЂљР ВµР С”РЎвЂљРЎвЂ№ Р Р† РЎвЂћР В°Р в„–Р В» plugins/B1-Guard/detections.log
+  enabled: true
+
+# -------------------------------------------------------------
+# EASTER EGG: This Anti-Cheat engine was forged by b1spect. 
+# If you are reading this config, don't even try to bypass it ;)
+# -------------------------------------------------------------
