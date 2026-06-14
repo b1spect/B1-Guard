@@ -1,36 +1,36 @@
 # B1-Guard
 
-B1-Guard is a private, high-performance anti-cheat plugin for Minecraft servers (Paper/Spigot 1.20+). 
-Built heavily around packet-level listening via ProtocolLib, it aims to catch advanced combat and movement clients while keeping CPU usage minimal.
+B1-Guard is an open-source, high-performance anti-cheat engine for Minecraft servers (Paper/Spigot 1.20+). 
+Engineered with a packet-level interception architecture utilizing ProtocolLib, it provides robust detection of advanced combat and movement modifications with minimal CPU overhead.
 
 ## Features
-- **Packet-Level Combat Checks:** Advanced KillAura, Reach (with proper hitbox math), and FastBow detections.
-- **Strict Movement Processors:** Elytra+, Spider, Fly, Velocity, and NoSlow checks.
-- **Statistical Profiling:** Silent X-Ray monitoring to catch greedy miners without the performance hit of obfuscation.
-- **GUI Control Panel:** Full inventory interface (`/b1guard gui`) for monitoring and managing players.
+- **Packet-Level Combat Checks:** Advanced KillAura, Reach (incorporating precise bounding box mathematics), and FastBow detection algorithms.
+- **Strict Movement Processors:** Elytra+, Spider, Fly, Velocity, and NoSlow anomaly detection.
+- **Statistical Profiling:** Silent X-Ray monitoring to identify abnormal mining rates without the performance degradation associated with block obfuscation.
+- **GUI Control Panel:** Comprehensive inventory interface (`/b1guard gui`) for real-time monitoring and player management.
 
 ## Dependencies
 - **ProtocolLib 5+** (Required)
-- **PaperMC** (Highly Recommended for async operations)
+- **PaperMC** (Highly recommended for asynchronous processing capabilities)
 
 ## Commands
-- `/b1guard gui` - Open the admin control panel.
-- `/b1guard info` - View plugin version and loaded checks.
-- `/b1guard alerts` - Toggle cheat alerts on/off.
-- `/b1guard ban <player>` - Ban a player.
-- `/b1guard unban <player>` - Unban a player.
+- `/b1guard gui` - Open the administrative control panel.
+- `/b1guard info <player>` - View loaded checks and violation levels for a specific player.
+- `/b1guard alerts` - Toggle real-time cheat alerts.
+- `/b1guard ban <player>` - Issue a manual ban.
+- `/b1guard unban <player>` - Revoke a ban.
+- `/b1guard stats` - View global anti-cheat statistics.
+- `/b1guard reload` - Reload the configuration file.
 
 ## Permissions
-- `b1guard.admin` - Access to `/b1guard` commands and GUI.
-- `b1guard.alerts` - Receive cheat alerts (OPs have this by default).
-- `b1guard.bypass` - Bypass all anti-cheat checks.
+- `b1guard.admin` - Grants full access to all `/b1guard` commands, including the GUI and `/b1guard info`.
+- `b1guard.alerts` - Receive real-time cheat detection alerts (Operators receive this implicitly).
+- `b1guard.bypass` - Exempts the user from all anti-cheat checks.
 
 ## Installation
-1. Install ProtocolLib into your `plugins` folder.
-2. Drop `B1-Guard.jar` into your `plugins` folder.
+1. Install ProtocolLib into your `plugins` directory.
+2. Place `B1-Guard-1.0-SNAPSHOT.jar` into your `plugins` directory.
 3. Restart the server.
-
-> **Note:** This is a private anti-cheat engine. Not recommended for public redistribution without source access.
 
 ---
 **Author:** b1spect
