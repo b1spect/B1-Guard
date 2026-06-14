@@ -1,0 +1,22 @@
+name: B1-Guard
+version: '2.0'
+main: me.b1spect.b1guard.B1GuardPlugin
+api-version: '1.20'
+description: Open-Source Anti-Cheat System
+authors: [ b1spect ]
+depend: [ProtocolLib]
+commands:
+  b1guard:
+    description: B1-Guard admin command
+    usage: /b1guard [info|alerts|reload|ban|unban|stats]
+    permission: b1guard.admin
+permissions:
+  b1guard.admin:
+    description: Access to /b1guard commands
+    default: op
+  b1guard.alerts:
+    description: Receive cheat alerts
+    default: op
+  b1guard.bypass:
+    description: Bypass all checks
+    default: false
