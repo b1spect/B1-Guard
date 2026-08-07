@@ -27,6 +27,10 @@ public class PlayerData {
     private long lastClickCheck = 0;
     private long lastSnapTime = 0;
     private boolean solidBelow = true;
+    
+    // Время присоединения игрока для grace period
+    private final long joinTime = System.currentTimeMillis();
+    private int ticksSinceJoin = 0;
 
     public PlayerData(Player player) {
         this.player = player;
@@ -114,6 +118,11 @@ public class PlayerData {
 
     public long getLastSnapTime() { return lastSnapTime; }
     public void setLastSnapTime(long lastSnapTime) { this.lastSnapTime = lastSnapTime; }
+
+    // Методы для grace period
+    public long getJoinTime() { return joinTime; }
+    public int getTicksSinceJoin() { return ticksSinceJoin; }
+    public void incrementTicksSinceJoin() { this.ticksSinceJoin++; }
 
     // Inventory & Bow
     private boolean inventoryOpen = false;

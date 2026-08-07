@@ -1,5 +1,6 @@
 package me.b1spect.b1guard.checks.movement;
 
+import me.b1spect.b1guard.B1GuardPlugin;
 import me.b1spect.b1guard.checks.Check;
 import me.b1spect.b1guard.checks.CheckType;
 import me.b1spect.b1guard.data.PlayerData;
@@ -26,15 +27,26 @@ public class FlyA extends Check {
             return;
         }
 
-        if (data.getDeltaXZ() > 8.0) {
+        // Компенсация пинга для больших перемещений
+        double maxDeltaXZ = 8.0;
+        long ping = playerData.getPlayer().getPing();
+        if (ping > 200) {
+            maxDeltaXZ = maxDeltaXZ * (1.0 + (ping - 200) / 1000.0);
+        }
+        if (data.getDeltaXZ() > maxDeltaXZ) {
             return;
         }
 
         if (!data.isOnGround() && !data.isLastOnGround()) {
-            if (Math.abs(data.getDeltaY()) < 0.005 && data.getTicksInAir() > 30) {
+            int maxTicksHover = B1GuardPlugin.getInstance().getConfig().getInt("checks.fly.max-ticks-hover", 6);
+            int maxTicksAscend = B1GuardPlugin.getInstance().getConfig().getInt("checks.fly.max-ticks-ascend", 10);
+            
+            // Проверка на ховеринг (зависание в воздухе)
+            if (Math.abs(data.getDeltaY()) < 0.005 && data.getTicksInAir() > maxTicksHover) {
                 flag("Hover: deltaY=" + String.format("%.5f", data.getDeltaY()) + " ticksAir=" + data.getTicksInAir(), true);
             }
-            else if (data.getDeltaY() > 0.005 && data.getTicksInAir() > 30) {
+            // Проверка на подъем в воздухе
+            else if (data.getDeltaY() > 0.005 && data.getTicksInAir() > maxTicksAscend) {
                 flag("Ascend: deltaY=" + String.format("%.5f", data.getDeltaY()) + " ticksAir=" + data.getTicksInAir(), true);
             }
         }

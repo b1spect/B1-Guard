@@ -1,72 +1,217 @@
-# B1-Guard Configuration
-# Р С’Р Р…РЎвЂљР С‘РЎвЂЎР С‘РЎвЂљ-Р С—Р В»Р В°Р С–Р С‘Р Р… Р Т‘Р В»РЎРЏ Minecraft 1.20.4
+# B1-Guard Configuration v2.0
+# Advanced heuristic-based anti-cheat with adaptive detection
+# Author: b1spect
 
-# Р С›Р В±РЎвЂ°Р С‘Р Вµ Р Р…Р В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘
+# ============================================================================
+# GENERAL SETTINGS
+# ============================================================================
 general:
-  # Р В§Р ВµРЎР‚Р ВµР В· РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• VL Р С”Р С‘Р С”Р В°РЎвЂљРЎРЉ Р С‘Р С–РЎР‚Р С•Р С”Р В°
-  kick-threshold: 20
-  # Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р В° Р В±Р В°Р Р…Р С•Р Р†
-  ban:
-    threshold: 40
-    duration_minutes: 60
+  # VL threshold for kick (set to 0 to disable auto-kick)
+  kick-threshold: 25
   
-  # Р Р€Р Р†Р ВµР Т‘Р С•Р СР В»Р ВµР Р…Р С‘РЎРЏ Р Р† Discord (Р вЂ™РЎРѓРЎвЂљР В°Р Р†РЎРЉРЎвЂљР Вµ URL Р Р†Р ВµР В±РЎвЂ¦РЎС“Р С”Р В°, РЎвЂЎРЎвЂљР С•Р В±РЎвЂ№ Р С—Р С•Р В»РЎС“РЎвЂЎР В°РЎвЂљРЎРЉ Р В»Р С•Р С–Р С‘ Р Р† Р Т‘Р С‘РЎРѓР С”Р С•РЎР‚Р Т‘!)
+  # Ban settings (threshold > 0 enables auto-ban)
+  ban:
+    threshold: 0
+    duration_minutes: 1440
+  
+  # Discord webhook integration (optional)
   discord:
-    enabled: true
-    webhook_url: "https://discord.com/api/webhooks/your_webhook_here"
-  # VL Decay: РЎвЂЎР ВµРЎР‚Р ВµР В· РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• РЎРѓР ВµР С”РЎС“Р Р…Р Т‘ Р В±Р ВµР В· РЎвЂЎР С‘РЎвЂљР С•Р Р† РЎРѓР С—Р С‘РЎРѓРЎвЂ№Р Р†Р В°Р ВµРЎвЂљРЎРѓРЎРЏ 1 VL
-  vl-decay-seconds: 30
-  # Grace period: РЎРѓР С”Р С•Р В»РЎРЉР С”Р С• РЎвЂљР С‘Р С”Р С•Р Р† Р С—Р С•РЎРѓР В»Р Вµ Р Р†РЎвЂ¦Р С•Р Т‘Р В° Р Р…Р Вµ Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚РЎРЏРЎвЂљРЎРЉ (20 РЎвЂљР С‘Р С”Р С•Р Р† = 1 РЎРѓР ВµР С”)
-  join-grace-ticks: 40
+    enabled: false
+    webhook_url: "https://discord.com/api/webhooks/YOUR_WEBHOOK_HERE"
+    ping_role_on_ban: false
+    role_id: ""
+  
+  # Violation Level decay system
+  vl-decay-seconds: 45
+  vl-decay-rate: 0.8
+  
+  # Grace period after player joins (in ticks, 20 ticks = 1 second)
+  join-grace-ticks: 60
+  
+  # Alert interval (which VL values trigger alerts)
+  alert-interval-vl: 5
+  
+  # Server operators bypass all checks
+  ops-bypass: false
+  
+  # Enable debug mode for detailed logging
+  debug-mode: false
+  
+  # Performance profiling
+  profile-performance: false
 
-# Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘ Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚Р С•Р С”
+# ============================================================================
+# CHECK SETTINGS
+# Each check can be individually enabled/disabled with custom thresholds
+# ============================================================================
 checks:
   fly:
     enabled: true
-    max-ticks-hover: 6
-    max-ticks-ascend: 10
+    max-ticks-hover: 8
+    max-ticks-ascend: 12
+    sensitivity: 0.85
+    setback-violations: 3
+    
   speed:
     enabled: true
-    max-speed-ground: 0.35
-    max-speed-air: 0.65
+    max-speed-ground: 0.38
+    max-speed-air: 0.72
+    ice-speed-modifier: 0.45
+    sensitivity: 0.90
+    setback-violations: 3
+    
   timer:
     enabled: true
+    max-timer-rate: 1.15
+    sensitivity: 0.80
+    
   nofall:
     enabled: true
+    max-fall-distance: 3.5
+    sensitivity: 0.75
+    
   jesus:
     enabled: true
+    max-water-walk-ticks: 3
+    sensitivity: 0.85
+    
   noslow:
     enabled: true
-    max-speed-using-item: 0.16
+    max-speed-using-item: 0.18
+    sensitivity: 0.80
+    
   killaura:
     enabled: true
-    max-reach: 4.5
+    max-reach: 4.2
+    fov-threshold: 0.15
+    hit_probability_threshold: 0.95
+    sensitivity: 0.90
+    
   autoclicker:
     enabled: true
-    max-cps: 18
+    min-cps: 1
+    max-cps: 20
+    deviation-threshold: 0.12
+    click-pattern-detection: true
+    sensitivity: 0.85
+    
   aimbot:
     enabled: true
+    snap-threshold-degrees: 35
+    robotic-movement-threshold: 4
+    sensitivity: 0.88
+    
   scaffold:
     enabled: true
+    max-blocks-per-second: 5
+    rotation-check: true
+    sensitivity: 0.82
+    
   nuker:
     enabled: true
+    max-blocks-per-tick: 2
+    reach-radius: 5.0
+    sensitivity: 0.90
+    
   inventory:
     enabled: true
+    move-while-crafting: false
+    fast-click-threshold: 10
+    
   velocity:
     enabled: true
+    horizontal-modifier: 1.0
+    vertical-modifier: 1.0
+    grace-ticks: 5
+    sensitivity: 0.95
+    
+  step:
+    enabled: true
+    max-step-height: 0.6
+    sensitivity: 0.85
+    
+  phase:
+    enabled: true
+    clip-distance-threshold: 0.5
+    sensitivity: 0.80
+    
+  badpackets:
+    enabled: true
+    impossible-packets: true
+    frequency-check: true
+    
+  elytrafly:
+    enabled: true
+    max-speed-multiplier: 1.2
+    sensitivity: 0.85
+    
+  fastplace:
+    enabled: true
+    max-place-per-second: 8
+    sensitivity: 0.80
+    
+  mining:
+    enabled: true
+    max-blocks-per-second: 15
+    instant-break-check: true
+    sensitivity: 0.85
+    
+  inventorymove:
+    enabled: true
+    allow-moving-while-inventory: false
+    sensitivity: 0.75
 
-# Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘ РЎРѓР С•Р С•Р В±РЎвЂ°Р ВµР Р…Р С‘Р в„–
+# ============================================================================
+# MESSAGES
+# Supports color codes with & and placeholders
+# Placeholders: %player%, %check%, %vl%, %duration%, %reason%
+# ============================================================================
 messages:
-  kick-message: "&cB1-Guard Р’В» Р вЂ™РЎвЂ№ Р В±РЎвЂ№Р В»Р С‘ Р С•РЎвЂљР С”Р В»РЎР‹РЎвЂЎР ВµР Р…РЎвЂ№.\n\n&fР СџРЎР‚Р С‘РЎвЂЎР С‘Р Р…Р В°: &7%check%"
-  ban-message: "&cB1-Guard Р’В» Р вЂ™РЎвЂ№ Р В·Р В°Р В±Р В»Р С•Р С”Р С‘РЎР‚Р С•Р Р†Р В°Р Р…РЎвЂ№.\n\n&fР СџРЎР‚Р С‘РЎвЂЎР С‘Р Р…Р В°: &7%check%\n&fР вЂ™РЎР‚Р ВµР СРЎРЏ: &7%duration%"
-  alert-format: "&8[&cB1Guard&8] &f%player% &7Р С—РЎР‚Р С•Р Р†Р В°Р В»Р С‘Р В» &c%check% &8[vl:%vl%] &7(%info%)"
+  kick-message: "&c&lB1-Guard\n&7You have been kicked for cheating.\n\n&eReason: &7%check%\n&fVL: &7%vl%"
+  ban-message: "&c&lB1-Guard\n&7You have been banned for cheating.\n\n&eReason: &7%check%\n&fDuration: &7%duration%"
+  alert-format: "&8[&4&lB1Guard&8] &f%player% &7flagged &c%check% &8[&eVL:%vl%&8] &7(%info%)"
+  notify-kick: "&8[&4&lB1Guard&8] &f%player% &7was kicked for &c%check%"
+  notify-ban: "&8[&4&lB1Guard&8] &f%player% &7was banned for &c%check% &7(%duration%m)"
+  reload-success: "&aConfiguration reloaded successfully!"
+  debug-enabled: "&eDebug mode enabled for %player%"
+  debug-disabled: "&7Debug mode disabled for %player%"
+  alerts-enabled: "&aAlerts enabled!"
+  alerts-disabled: "&cAlerts disabled!"
+  no-permission: "&cYou don't have permission to do that."
+  player-not-found: "&cPlayer not found!"
+  usage: "&cUsage: /b1guard <info|alerts|reload|ban|unban|stats|debug|profile>"
 
-# Р вЂєР С•Р С–Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ
+# ============================================================================
+# LOGGING SETTINGS
+# ============================================================================
 logging:
-  # Р вЂ”Р В°Р С—Р С‘РЎРѓРЎвЂ№Р Р†Р В°РЎвЂљРЎРЉ Р Т‘Р ВµРЎвЂљР ВµР С”РЎвЂљРЎвЂ№ Р Р† РЎвЂћР В°Р в„–Р В» plugins/B1-Guard/detections.log
+  # Log all detections to plugins/B1-Guard/logs/detections.log
   enabled: true
+  log-to-console: true
+  log-file-max-size-mb: 50
+  keep-logs-days: 7
+  
+  # Log format patterns
+  detection-format: "[%timestamp%] %player% | %check% | VL: %vl% | Info: %info%"
+  action-format: "[%timestamp%] ACTION: %action% on %player% | Reason: %reason%"
 
-# -------------------------------------------------------------
-# EASTER EGG: This Anti-Cheat engine was forged by b1spect. 
-# If you are reading this config, don't even try to bypass it ;)
-# -------------------------------------------------------------
+# ============================================================================
+# PERFORMANCE TUNING
+# Adjust these if you experience lag
+# ============================================================================
+performance:
+  # Max players to track simultaneously (0 = unlimited)
+  max-tracked-players: 0
+  
+  # Async packet processing (experimental)
+  async-processing: false
+  
+  # Check interval in ticks (1 = every tick, 2 = every other tick, etc.)
+  check-interval: 1
+  
+  # Reduce calculations for far-away players
+  distance-check: true
+  max-check-distance: 64
+
+# Built with passion by b1spect
+# Don't steal, don't resell, just enjoy and contribute back

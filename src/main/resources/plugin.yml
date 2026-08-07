@@ -2,21 +2,28 @@ name: B1-Guard
 version: '2.0'
 main: me.b1spect.b1guard.B1GuardPlugin
 api-version: '1.20'
-description: Private Anti-Cheat System
+description: Advanced heuristic-based anti-cheat with adaptive detection
 authors: [ b1spect ]
 depend: [ProtocolLib]
 commands:
-  B1Guard:
-    description: B1-Guard admin command
-    usage: /b1guard [info|alerts|reload|ban|unban|stats]
+  b1guard:
+    description: Main admin command for B1-Guard
+    usage: /b1guard <info|alerts|reload|ban|unban|stats|debug|profile>
     permission: b1guard.admin
+    aliases: [bc, anticheat]
 permissions:
   b1guard.admin:
-    description: Access to /b1guard commands
+    description: Full access to B1-Guard commands
     default: op
   b1guard.alerts:
-    description: Receive cheat alerts
+    description: Receive real-time cheat alerts
     default: op
   b1guard.bypass:
-    description: Bypass all checks
+    description: Completely bypass all checks
     default: false
+  b1guard.debug:
+    description: Access debug mode and detailed logging
+    default: op
+  b1guard.notify:
+    description: Get notified when player gets kicked/banned
+    default: op
