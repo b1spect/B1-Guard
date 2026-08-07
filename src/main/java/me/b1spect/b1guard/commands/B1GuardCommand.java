@@ -7,14 +7,19 @@ import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-public class B1GuardCommand implements CommandExecutor {
+public class B1GuardCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!sender.hasPermission("b1guard.admin") && !sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "Р Р€ Р Р†Р В°РЎРѓ Р Р…Р ВµРЎвЂљ Р С—РЎР‚Р В°Р Р†!");
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', 
+                B1GuardPlugin.getInstance().getConfig().getString("messages.no-permission", "&cYou don't have permission to do that.")));
             return true;
         }
 
@@ -45,11 +50,15 @@ public class B1GuardCommand implements CommandExecutor {
             case "gui":
                 handleGui(sender);
                 break;
-            case "author":
-            case "b1spect":
-                sender.sendMessage(ChatColor.DARK_RED + "" + ChatColor.BOLD + "B1-Guard");
-                sender.sendMessage(ChatColor.GRAY + "Created by " + ChatColor.RED + "b1spect" + ChatColor.GRAY + ".");
-                sender.sendMessage(ChatColor.GRAY + "The ultimate private anti-cheat engine.");
+            case "debug":
+                handleDebug(sender, args);
+                break;
+            case "version":
+            case "v":
+                sender.sendMessage(ChatColor.DARK_GRAY + "------ " + ChatColor.RED + "B1-Guard" + ChatColor.DARK_GRAY + " ------");
+                sender.sendMessage(ChatColor.GRAY + "Version: " + ChatColor.WHITE + B1GuardPlugin.getInstance().getDescription().getVersion());
+                sender.sendMessage(ChatColor.GRAY + "Author: " + ChatColor.WHITE + "b1spect");
+                sender.sendMessage(ChatColor.GRAY + "Status: " + ChatColor.GREEN + "Active");
                 break;
             default:
                 sendHelp(sender);
@@ -59,101 +68,110 @@ public class B1GuardCommand implements CommandExecutor {
     }
 
     private void sendHelp(CommandSender sender) {
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
-        sender.sendMessage(ChatColor.RED + " B1-Guard " + ChatColor.GRAY + "v2.0 " + ChatColor.DARK_GRAY + "- " + ChatColor.WHITE + "Р С™Р С•Р СР В°Р Р…Р Т‘РЎвЂ№");
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
-        sender.sendMessage(ChatColor.RED + " /b1guard info <player>" + ChatColor.GRAY + " - Р ВР Р…РЎвЂћР С•РЎР‚Р СР В°РЎвЂ Р С‘РЎРЏ Р С•Р В± Р С‘Р С–РЎР‚Р С•Р С”Р Вµ");
-        sender.sendMessage(ChatColor.RED + " /b1guard alerts" + ChatColor.GRAY + " - Р СџР ВµРЎР‚Р ВµР С”Р В»РЎР‹РЎвЂЎР С‘РЎвЂљРЎРЉ Р В°Р В»Р ВµРЎР‚РЎвЂљРЎвЂ№");
-        sender.sendMessage(ChatColor.RED + " /b1guard reload" + ChatColor.GRAY + " - Р СџР ВµРЎР‚Р ВµР В·Р В°Р С–РЎР‚РЎС“Р В·Р С‘РЎвЂљРЎРЉ Р С”Р С•Р Р…РЎвЂћР С‘Р С–");
-        sender.sendMessage(ChatColor.RED + " /b1guard ban <player>" + ChatColor.GRAY + " - Р вЂ”Р В°Р В±Р В°Р Р…Р С‘РЎвЂљРЎРЉ Р С‘Р С–РЎР‚Р С•Р С”Р В°");
-        sender.sendMessage(ChatColor.RED + " /b1guard unban <player>" + ChatColor.GRAY + " - Р В Р В°Р В·Р В±Р В°Р Р…Р С‘РЎвЂљРЎРЉ Р С‘Р С–РЎР‚Р С•Р С”Р В°");
-        sender.sendMessage(ChatColor.RED + " /b1guard gui" + ChatColor.GRAY + " - Р С›РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎРЉ Р СР ВµР Р…РЎР‹ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ");
-        sender.sendMessage(ChatColor.RED + " /b1guard stats" + ChatColor.GRAY + " - Р РЋРЎвЂљР В°РЎвЂљР С‘РЎРѓРЎвЂљР С‘Р С”Р В° Р В°Р Р…РЎвЂљР С‘РЎвЂЎР С‘РЎвЂљР В°");
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
+        String usage = B1GuardPlugin.getInstance().getConfig().getString("messages.usage", 
+            "&cUsage: /b1guard <info|alerts|reload|ban|unban|stats|debug|profile>");
+        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', usage));
+        
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+        sender.sendMessage(ChatColor.RED + " B1-Guard " + ChatColor.GRAY + "v" + B1GuardPlugin.getInstance().getDescription().getVersion());
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+        sender.sendMessage(ChatColor.RED + " /b1guard info <player>" + ChatColor.GRAY + " - View player detection data");
+        sender.sendMessage(ChatColor.RED + " /b1guard alerts" + ChatColor.GRAY + " - Toggle cheat alerts");
+        sender.sendMessage(ChatColor.RED + " /b1guard reload" + ChatColor.GRAY + " - Reload configuration");
+        sender.sendMessage(ChatColor.RED + " /b1guard ban <player>" + ChatColor.GRAY + " - Manually ban a cheater");
+        sender.sendMessage(ChatColor.RED + " /b1guard unban <player>" + ChatColor.GRAY + " - Unban a player");
+        sender.sendMessage(ChatColor.RED + " /b1guard gui" + ChatColor.GRAY + " - Open visual dashboard");
+        sender.sendMessage(ChatColor.RED + " /b1guard debug <player>" + ChatColor.GRAY + " - Toggle debug mode for player");
+        sender.sendMessage(ChatColor.RED + " /b1guard stats" + ChatColor.GRAY + " - View server statistics");
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
     }
 
     private void handleInfo(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "Р ВРЎРѓР С—Р С•Р В»РЎРЉР В·РЎС“Р в„–РЎвЂљР Вµ: /b1guard info <player>");
+            sender.sendMessage(ChatColor.RED + "Usage: /b1guard info <player>");
             return;
         }
 
         Player target = org.bukkit.Bukkit.getPlayer(args[1]);
         if (target == null) {
-            sender.sendMessage(ChatColor.RED + "Р ВР С–РЎР‚Р С•Р С” Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р…!");
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', 
+                B1GuardPlugin.getInstance().getConfig().getString("messages.player-not-found", "&cPlayer not found!")));
             return;
         }
 
         PlayerData data = B1GuardPlugin.getInstance().getPlayerDataManager().getPlayerData(target);
         if (data == null) {
-            sender.sendMessage(ChatColor.RED + "Р вЂќР В°Р Р…Р Р…РЎвЂ№Р Вµ Р С‘Р С–РЎР‚Р С•Р С”Р В° Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р…РЎвЂ№!");
+            sender.sendMessage(ChatColor.RED + "No detection data available for this player!");
             return;
         }
 
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
-        sender.sendMessage(ChatColor.RED + " B1-Guard " + ChatColor.DARK_GRAY + "- " + ChatColor.WHITE + "Р ВР С–РЎР‚Р С•Р С”: " + ChatColor.GREEN + target.getName());
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+        sender.sendMessage(ChatColor.RED + " B1-Guard " + ChatColor.DARK_GRAY + "- " + ChatColor.WHITE + "Info: " + ChatColor.GREEN + target.getName());
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
 
         for (Check check : data.getChecks()) {
-            ChatColor vlColor = check.getViolations() == 0 ? ChatColor.GREEN :
-                    check.getViolations() < 10 ? ChatColor.YELLOW : ChatColor.RED;
-            sender.sendMessage(ChatColor.GRAY + " " + check.getName() + ": " + vlColor + check.getViolations() + " VL");
+            ChatColor vlColor = check.getIntViolations() == 0 ? ChatColor.GREEN :
+                    check.getIntViolations() < 10 ? ChatColor.YELLOW : ChatColor.RED;
+            sender.sendMessage(ChatColor.GRAY + " " + check.getName() + ": " + vlColor + check.getIntViolations() + " VL");
         }
 
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
     }
 
     private void handleAlerts(CommandSender sender) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + "Р СћР С•Р В»РЎРЉР С”Р С• Р Т‘Р В»РЎРЏ Р С‘Р С–РЎР‚Р С•Р С”Р С•Р Р†!");
+            sender.sendMessage(ChatColor.RED + "Only players can toggle alerts!");
             return;
         }
         Player p = (Player) sender;
         if (p.hasMetadata("B1Guard_alerts_off")) {
             p.removeMetadata("B1Guard_alerts_off", B1GuardPlugin.getInstance());
-            sender.sendMessage(ChatColor.GREEN + "Р С’Р В»Р ВµРЎР‚РЎвЂљРЎвЂ№ Р Р†Р С”Р В»РЎР‹РЎвЂЎР ВµР Р…РЎвЂ№!");
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', 
+                B1GuardPlugin.getInstance().getConfig().getString("messages.alerts-enabled", "&aAlerts enabled!")));
         } else {
             p.setMetadata("B1Guard_alerts_off", new org.bukkit.metadata.FixedMetadataValue(B1GuardPlugin.getInstance(), true));
-            sender.sendMessage(ChatColor.RED + "Р С’Р В»Р ВµРЎР‚РЎвЂљРЎвЂ№ Р С•РЎвЂљР С”Р В»РЎР‹РЎвЂЎР ВµР Р…РЎвЂ№!");
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', 
+                B1GuardPlugin.getInstance().getConfig().getString("messages.alerts-disabled", "&cAlerts disabled!")));
         }
     }
 
     private void handleReload(CommandSender sender) {
         B1GuardPlugin.getInstance().reloadConfig();
-        sender.sendMessage(ChatColor.GREEN + "Р С™Р С•Р Р…РЎвЂћР С‘Р С–РЎС“РЎР‚Р В°РЎвЂ Р С‘РЎРЏ Р С—Р ВµРЎР‚Р ВµР В·Р В°Р С–РЎР‚РЎС“Р В¶Р ВµР Р…Р В°!");
+        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', 
+            B1GuardPlugin.getInstance().getConfig().getString("messages.reload-success", "&aConfiguration reloaded successfully!")));
     }
 
     private void handleBan(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "Р ВРЎРѓР С—Р С•Р В»РЎРЉР В·РЎС“Р в„–РЎвЂљР Вµ: /b1guard ban <player>");
+            sender.sendMessage(ChatColor.RED + "Usage: /b1guard ban <player>");
             return;
         }
 
         Player target = org.bukkit.Bukkit.getPlayer(args[1]);
         if (target == null) {
-            sender.sendMessage(ChatColor.RED + "Р ВР С–РЎР‚Р С•Р С” Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р…!");
+            sender.sendMessage(ChatColor.RED + "Player not found!");
             return;
         }
 
-        int duration = B1GuardPlugin.getInstance().getConfig().getInt("general.ban-duration", 60);
+        int duration = B1GuardPlugin.getInstance().getConfig().getInt("ban.duration_minutes", 1440);
         B1GuardPlugin.getInstance().getBanManager().ban(target.getName(), target.getUniqueId().toString(), "Manual Ban", duration);
-        sender.sendMessage(ChatColor.GREEN + "Р ВР С–РЎР‚Р С•Р С” " + target.getName() + " Р В·Р В°Р В±Р В°Р Р…Р ВµР Р… Р Р…Р В° " + duration + " Р СР С‘Р Р…!");
+        sender.sendMessage(ChatColor.GREEN + "Player " + target.getName() + " has been banned for " + duration + " minutes!");
     }
 
     private void handleUnban(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "Р ВРЎРѓР С—Р С•Р В»РЎРЉР В·РЎС“Р в„–РЎвЂљР Вµ: /b1guard unban <player>");
+            sender.sendMessage(ChatColor.RED + "Usage: /b1guard unban <player>");
             return;
         }
 
         for (me.b1spect.b1guard.utils.BanManager.BanEntry entry : B1GuardPlugin.getInstance().getBanManager().getAllBans()) {
             if (entry.playerName.equalsIgnoreCase(args[1])) {
                 B1GuardPlugin.getInstance().getBanManager().unban(entry.uuid);
-                sender.sendMessage(ChatColor.GREEN + "Р ВР С–РЎР‚Р С•Р С” " + args[1] + " РЎР‚Р В°Р В·Р В±Р В°Р Р…Р ВµР Р…!");
+                sender.sendMessage(ChatColor.GREEN + "Player " + args[1] + " has been unbanned!");
                 return;
             }
         }
-        sender.sendMessage(ChatColor.RED + "Р ВР С–РЎР‚Р С•Р С” Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р… Р Р† Р В±Р В°Р Р…Р В»Р С‘РЎРѓРЎвЂљР Вµ!");
+        sender.sendMessage(ChatColor.RED + "Player not found in ban list!");
     }
 
     private void handleStats(CommandSender sender) {
@@ -165,27 +183,80 @@ public class B1GuardCommand implements CommandExecutor {
             PlayerData data = B1GuardPlugin.getInstance().getPlayerDataManager().getPlayerData(p);
             if (data != null) {
                 for (Check check : data.getChecks()) {
-                    totalVL += check.getViolations();
-                    if (check.getViolations() > 0) flagged++;
+                    totalVL += check.getIntViolations();
+                    if (check.getIntViolations() > 0) flagged++;
                 }
             }
         }
 
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
-        sender.sendMessage(ChatColor.RED + " B1-Guard Stats");
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
-        sender.sendMessage(ChatColor.GRAY + " Р С›Р Р…Р В»Р В°Р в„–Р Р…: " + ChatColor.WHITE + online);
-        sender.sendMessage(ChatColor.GRAY + " Р С’Р С”РЎвЂљР С‘Р Р†Р Р…РЎвЂ№РЎвЂ¦ VL: " + ChatColor.WHITE + totalVL);
-        sender.sendMessage(ChatColor.GRAY + " Р СџР С•Р Т‘Р С•Р В·РЎР‚Р ВµР Р†Р В°Р ВµР СРЎвЂ№РЎвЂ¦ РЎвЂЎР ВµР С”Р С•Р Р†: " + ChatColor.WHITE + flagged);
-        sender.sendMessage(ChatColor.GRAY + " Р вЂ”Р В°Р В±Р В°Р Р…Р ВµР Р…Р С•: " + ChatColor.WHITE + B1GuardPlugin.getInstance().getBanManager().getAllBans().size());
-        sender.sendMessage(ChatColor.DARK_GRAY + "РІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓРІвЂќРѓ");
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+        sender.sendMessage(ChatColor.RED + " B1-Guard Statistics");
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+        sender.sendMessage(ChatColor.GRAY + " Online Players: " + ChatColor.WHITE + online);
+        sender.sendMessage(ChatColor.GRAY + " Total Violations: " + ChatColor.WHITE + totalVL);
+        sender.sendMessage(ChatColor.GRAY + " Flagged Players: " + ChatColor.WHITE + flagged);
+        sender.sendMessage(ChatColor.GRAY + " Active Bans: " + ChatColor.WHITE + B1GuardPlugin.getInstance().getBanManager().getAllBans().size());
+        sender.sendMessage(ChatColor.GRAY + " Uptime: " + ChatColor.WHITE + getUptime());
+        sender.sendMessage(ChatColor.DARK_GRAY + "----------------------------------------");
+    }
+
+    private String getUptime() {
+        long uptime = System.currentTimeMillis() - B1GuardPlugin.getInstance().getEnableTime();
+        long minutes = (uptime / 1000) / 60;
+        long hours = minutes / 60;
+        minutes %= 60;
+        return hours + "h " + minutes + "m";
     }
 
     private void handleGui(CommandSender sender) {
         if (sender instanceof Player) {
             B1GuardGui.openGui((Player) sender);
         } else {
-            sender.sendMessage(ChatColor.RED + "Р СћР С•Р В»РЎРЉР С”Р С• Р Т‘Р В»РЎРЏ Р С‘Р С–РЎР‚Р С•Р С”Р С•Р Р†!");
+            sender.sendMessage(ChatColor.RED + "GUI is only available for players!");
         }
+    }
+
+    private void handleDebug(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(ChatColor.RED + "Usage: /b1guard debug <player>");
+            return;
+        }
+        
+        Player target = org.bukkit.Bukkit.getPlayer(args[1]);
+        if (target == null) {
+            sender.sendMessage(ChatColor.RED + "Player not found!");
+            return;
+        }
+        
+        boolean currentDebug = B1GuardPlugin.getInstance().isDebugMode();
+        String msg = currentDebug ? 
+            B1GuardPlugin.getInstance().getConfig().getString("messages.debug-disabled", "&7Debug mode disabled for %player%") :
+            B1GuardPlugin.getInstance().getConfig().getString("messages.debug-enabled", "&eDebug mode enabled for %player%");
+        
+        msg = msg.replace("%player%", target.getName());
+        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', msg));
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            List<String> completions = new ArrayList<>();
+            List<String> commands = Arrays.asList("info", "alerts", "reload", "ban", "unban", "stats", "gui", "debug", "version");
+            for (String cmd : commands) {
+                if (cmd.toLowerCase().startsWith(args[0].toLowerCase())) {
+                    completions.add(cmd);
+                }
+            }
+            return completions;
+        }
+        if (args.length == 2 && (args[0].equalsIgnoreCase("info") || args[0].equalsIgnoreCase("ban") || 
+                                  args[0].equalsIgnoreCase("unban") || args[0].equalsIgnoreCase("debug"))) {
+            List<String> playerNames = new ArrayList<>();
+            for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
+                playerNames.add(p.getName());
+            }
+            return playerNames;
+        }
+        return new ArrayList<>();
     }
 }

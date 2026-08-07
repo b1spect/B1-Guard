@@ -1,36 +1,109 @@
-# B1-Guard
+# 🛡️ B1-Guard v2.0
 
-B1-Guard is an open-source, high-performance anti-cheat engine for Minecraft servers (Paper/Spigot 1.20+). 
-Engineered with a packet-level interception architecture utilizing ProtocolLib, it provides robust detection of advanced combat and movement modifications with minimal CPU overhead.
+**B1-Guard** — это продвинутый античит для Minecraft серверов (Paper/Spigot 1.17+), разработанный с нуля для максимальной точности и минимального влияния на производительность. Использует перехват пакетов через ProtocolLib для детектирования читов на уровне движений, боя и взаимодействия с миром.
 
-## Features
-- **Packet-Level Combat Checks:** Advanced KillAura, Reach (incorporating precise bounding box mathematics), and FastBow detection algorithms.
-- **Strict Movement Processors:** Elytra+, Spider, Fly, Velocity, and NoSlow anomaly detection.
-- **Statistical Profiling:** Silent X-Ray monitoring to identify abnormal mining rates without the performance degradation associated with block obfuscation.
-- **GUI Control Panel:** Comprehensive inventory interface (`/b1guard gui`) for real-time monitoring and player management.
+## ✨ Особенности v2.0
 
-## Dependencies
-- **ProtocolLib 5+** (Required)
-- **PaperMC** (Highly recommended for asynchronous processing capabilities)
+- **Умная система VL** — нарушения затухают со временем, снижая ложные срабатывания
+- **Компенсация пинга** — точные проверки даже для игроков с задержкой
+- **Grace Period** — защита новых игроков от наказаний в первые секунды
+- **Адаптивные настройки** — каждый тип проверки настраивается отдельно
+- **Discord интеграция** — уведомления о банах прямо в ваш сервер
+- **GUI панель** — визуальный интерфейс для мониторинга игроков
+- **Профилирование** — встроенный мониторинг производительности
+- **Расширенное логирование** — полная история действий с временными метками
 
-## Commands
-- `/b1guard gui` - Open the administrative control panel.
-- `/b1guard info <player>` - View loaded checks and violation levels for a specific player.
-- `/b1guard alerts` - Toggle real-time cheat alerts.
-- `/b1guard ban <player>` - Issue a manual ban.
-- `/b1guard unban <player>` - Revoke a ban.
-- `/b1guard stats` - View global anti-cheat statistics.
-- `/b1guard reload` - Reload the configuration file.
+## 🎯 Типы проверок
 
-## Permissions
-- `b1guard.admin` - Grants full access to all `/b1guard` commands, including the GUI and `/b1guard info`.
-- `b1guard.alerts` - Receive real-time cheat detection alerts (Operators receive this implicitly).
-- `b1guard.bypass` - Exempts the user from all anti-cheat checks.
+### Движение
+Fly, Speed, Timer, NoFall, Jesus, NoSlow, Step, Phase, Velocity, ElytraFly, InventoryMove, BadPackets
 
-## Installation
-1. Install ProtocolLib into your `plugins` directory.
-2. Place `B1-Guard-1.0-SNAPSHOT.jar` into your `plugins` directory.
-3. Restart the server.
+### Бой
+KillAura, Aimbot, AutoClicker, FastBow
+
+### Мир
+Scaffold, Nuker, FastPlace, MiningProfiler
+
+### Игрок
+Inventory (действия в инвентаре)
+
+## 📦 Зависимости
+
+- **ProtocolLib 5.3+** (обязательно)
+- **PaperMC/Spigot 1.17+** (рекомендуется Paper для лучшей производительности)
+- **Java 17+**
+
+## ⚙️ Команды
+
+| Команда | Описание |
+|---------|----------|
+| `/b1guard gui` | Открыть панель управления |
+| `/b1guard info <игрок>` | Показать нарушения игрока |
+| `/b1guard alerts` | Включить/выключить алерты |
+| `/b1guard ban <игрок>` | Забанить игрока вручную |
+| `/b1guard unban <игрок>` | Разбанить игрока |
+| `/b1guard stats` | Статистика античита |
+| `/b1guard reload` | Перезагрузить конфиг |
+| `/b1guard debug <игрок>` | Режим отладки |
+| `/b1guard version` | Версия плагина |
+
+## 🔐 Разрешения
+
+- `b1guard.admin` — полный доступ ко всем командам
+- `b1guard.alerts` — получение алертов о читах
+- `b1guard.bypass` — обход всех проверок
+- `b1guard.debug` — доступ к режиму отладки
+- `b1guard.notify` — уведомления о киках/банах
+
+## 🚀 Установка
+
+1. Установите [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)
+2. Скачайте `B1-Guard-2.0.jar`
+3. Поместите файл в папку `plugins`
+4. Перезапустите сервер
+5. Настройте `config.yml` под ваш проект
+
+## 📝 Конфигурация
+
+После первого запуска в `plugins/B1-Guard/` появится `config.yml`. В нём можно настроить:
+
+- Пороги срабатывания для каждого типа читов
+- Чувствительность проверок
+- Время затухания нарушений
+- Длительность банов/киков
+- Форматы сообщений
+- Discord webhook
+- Параметры логирования
+- Настройки производительности
+
+## 💻 Сборка из исходников
+
+```bash
+git clone https://github.com/b1spect/B1-Guard.git
+cd B1-Guard
+mvn clean package
+```
+
+Файл появится в `target/B1-Guard-2.0.jar`
+
+## 📊 Производительность
+
+- Минимальное создание объектов
+- Асинхронная обработка (опционально)
+- Проверка только близких игроков
+- Встроенный profiler CPU
+
+## 🤝 Поддержка
+
+Нашли баг или есть идеи? Создавайте issue на GitHub или пишите в Discord.
+
+## 📜 Лицензия
+
+Open Source. Не распространяйте платно.
 
 ---
-**Author:** b1spect
+
+**Сделано с душой для сообщества Minecraft.**  
+*Автор: b1spect*
+
+[![Modrinth](https://img.shields.io/badge/available%20on-modrinth-00af5c?style=for-the-badge&logo=modrinth)](https://modrinth.com/plugin/b1-guard)
